@@ -12,11 +12,15 @@ export const SITE_URL = resolveSite();
 
 export const siteConfig = {
   name: 'Tagaytay Picnic Grove',
-  // TDK：核心关键词（Entrance Fee / Opening Hours / Parking / Activities）前置，
-  // 直接对应用户在 GSC 中最多的高意图查询，用于提升 SERP 点击率。
-  title: 'Tagaytay Picnic Grove: Entrance Fee, Hours & Cottage Rates',
+  // 默认 Meta 方案（G1，CTR 优先 + 2026 时效词前置）。
+  // 备选方案见下方注释，可按季节/GSC 实验切换：
+  //   G2: title 'Picnic Grove Tagaytay Guide 2026: Fees & Hours'
+  //       desc  'See 2026 entrance, cottage & zipline rates, opening hours, parking fee, pet rules and how to commute from Manila. Taal Volcano views.'
+  //   G3: title 'Picnic Grove Tagaytay (2026): Entrance Fee & Hours'
+  //       desc  'How much is the entrance, cottage & zipline at Picnic Grove Tagaytay in 2026? Hours, parking fee and pet policy.'
+  title: 'Tagaytay Picnic Grove 2026: Fees, Hours & Cottage Rates',
   description:
-    'Tagaytay Picnic Grove entrance fee and cottage rates with government sources, weekday and weekend opening hours, parking, activities and directions in Cavite.',
+    '2026 entrance & cottage fees, opening hours, zipline & horseback prices, parking and pet policy. Directions from Manila.',
   url: SITE_URL,
   lang: 'en',
   locale: 'en_PH',

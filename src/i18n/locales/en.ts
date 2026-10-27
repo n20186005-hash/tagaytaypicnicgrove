@@ -310,6 +310,15 @@ export const en: FullTranslations = {
     language: {
       switcher: 'Language',
     },
+    hub: {
+      title: 'Explore More Guides Around Picnic Grove',
+      intro: 'Focused, practical guides to planning, eating, nearby spots, getting there, and itineraries — all built around Picnic Grove.',
+      plan: 'Plan Your Visit',
+      eat: 'Eat & Drink Near Picnic Grove',
+      things: 'Things to Do & Nearby',
+      getting: 'Getting There & Practical',
+      itineraries: 'Itineraries & Traveler Types',
+    },
   },
   data: {
     siteConfig: {
@@ -377,11 +386,11 @@ export const en: FullTranslations = {
       },
       {
         question: 'Is parking available? Is it free?',
-        answer: 'There is a dedicated paid parking area near the entrance. Cars typically pay a flat fee; buses and vans pay a higher rate. Motorcycle parking is available separately. On weekends and holidays, the lot fills up quickly (often before 10:00 AM), so arrive early or be prepared to use alternative roadside parking (operated by local residents, at your own risk).',
+        answer: 'Parking is not free — there is a gated paid parking lot beside the main entrance with a flat fee per vehicle. Cars, SUVs and vans pay one rate, buses and coasters a higher rate, and motorcycles use a separate area. Rates change without notice, so treat any online figure as a reference only and pay the posted amount at the gate. On weekends and holidays the lot often fills before 10:00 AM; arrive early or use nearby roadside parking at your own risk.',
       },
       {
-        question: 'Are pets allowed inside the park?',
-        answer: 'Pets are generally allowed when kept on a leash and under supervision. Please clean up after your pet. Note that the park also has horses and other animals, so keep a safe distance. For the very latest policy, contact Tagaytay City Tourism or check recent Google reviews.',
+        question: 'Are pets / dogs allowed? Is there a pet policy?',
+        answer: 'Yes — Picnic Grove is generally dog-friendly. Pets and dogs are allowed inside the park as long as they stay on a leash and are supervised at all times, and owners must clean up after them. Keep a safe distance from the park’s horses and other animals. Because the pets policy can change, confirm the latest dog and pet rules with Tagaytay City Tourism or check recent Google reviews before you bring your dog.',
       },
       {
         question: 'Is the park wheelchair accessible?',
@@ -435,6 +444,22 @@ export const en: FullTranslations = {
         question: 'Is Picnic Grove good for kids (a “pasyalan for kids”)?',
         answer: 'Yes — it is one of the easier Tagaytay stops for families: a playground, pony and horseback rides, a gentle cable car, short eco-trail sections, wide lawns to run around on, and shaded cottages for a family picnic. Bring a light jacket (the ridge is cooler than Manila), cash in small bills, and arrive early on weekends to secure both a cottage and a parking slot.',
         },
+      {
+        question: 'How much is cottage / hut rental at Picnic Grove Tagaytay?',
+        answer: 'Picnic cottages (bahay kubo / nipa huts) are rented by the day, not per person. Reference rates run about PHP 150–600 depending on size, shade and view-deck location. Small huts for 4–6 people sit at the lower end; larger or view-side cottages cost more. Each comes with a table, benches and a designated BBQ / grill area for your family picnic or barkada gathering. There is no public online booking — it is first-come, first-served, so arrive early on weekends. Confirm the current cottage rental rate at the gate.',
+      },
+      {
+        question: 'How much is the zipline at Picnic Grove Tagaytay?',
+        answer: 'The ridge zipline is one of the most popular paid activities. Reference pricing is around PHP 200–300 per ride, often a little higher on weekends and holidays; some packages include a souvenir photo. Age, height and weight limits are enforced on-site, and the ride may pause in heavy rain or strong wind. Confirm the current zipline fee and operating hours at the activity booth when you arrive.',
+      },
+      {
+        question: 'How much is horseback riding at Picnic Grove?',
+        answer: 'Guided horseback and pony rides follow designated trails near the ridge. Reference rates are about PHP 150–250 per hour; short pony rides for children are available close to the entrance. Prices and route length vary by handler, so agree on the rate and duration before you mount. Confirm the current horseback riding price on-site.',
+      },
+      {
+        question: 'Is it “Picnic Grove” or “Picnic Groove” Tagaytay?',
+        answer: 'It is Picnic Grove (G-r-o-v-e) — a hillside park and picnic destination on Tagaytay Ridge in Cavite, with panoramic views of Taal Lake and Taal Volcano. “Picnic Groove” is a common misspelling; both point to the same Tagaytay Picnic Grove managed by Tagaytay City.',
+      },
         ],
     reviews: {
       positive: [

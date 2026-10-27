@@ -1,0 +1,137 @@
+---
+// ExploreMore.astro — cross-link component for the long-tail topic cluster.
+// Groups by cluster, uses descriptive anchor text, and excludes the current page.
+interface Props {
+  current?: string; // current page slug, e.g. 'bulalo-restaurants-near-picnic-grove'
+  variant?: 'footer' | 'sidebar';
+}
+const { current = '', variant = 'footer' } = Astro.props;
+
+const groups = [
+  {
+    title: 'Plan Your Visit',
+    links: [
+      { slug: '', label: 'Tagaytay Picnic Grove overview & map' },
+      { slug: 'entrance-fee-and-rates-2026', label: 'Entrance fee & cottage rates 2026' },
+      { slug: 'cottage-rental-and-picnic-huts', label: 'Cottage rental & BBQ hut guide' },
+      { slug: 'parking-and-driver-guide', label: 'Parking fees & peak-hour strategy' },
+      { slug: 'pet-friendly-picnic-grove-guide', label: 'Pet-friendly & dog rules' },
+      { slug: 'wheelchair-senior-accessibility', label: 'Wheelchair & senior access' },
+    ],
+  },
+  {
+    title: 'Eat & Drink Near Picnic Grove',
+    links: [
+      { slug: 'bring-own-food-picnic-guide', label: 'Bring-your-own-food & cottage rules' },
+      { slug: 'bulalo-restaurants-near-picnic-grove', label: 'Best bulalo near Picnic Grove' },
+      { slug: 'taal-view-cafes-near-picnic-grove', label: 'Taal-view cafés near the park' },
+      { slug: 'family-restaurants-near-picnic-grove', label: 'Family restaurants nearby' },
+      { slug: 'cheap-carinderia-near-picnic-grove', label: 'Cheap carinderia & local eats' },
+      { slug: 'coffee-shops-near-picnic-grove', label: 'Coffee shops for a quick break' },
+      { slug: 'picnic-grove-food-prices', label: 'Food & snack prices inside the park' },
+      { slug: 'restaurants-with-parking-near-picnic-grove', label: 'Restaurants with parking' },
+    ],
+  },
+  {
+    title: 'Things to Do & Nearby',
+    links: [
+      { slug: 'peoples-park-in-the-sky-guide', label: "People's Park in the Sky day trip" },
+      { slug: 'taal-volcano-viewpoints-near-picnic-grove', label: 'Taal Volcano viewpoints' },
+      { slug: 'sky-ranch-vs-picnic-grove', label: 'Sky Ranch vs Picnic Grove' },
+      { slug: 'crosswinds-tagaytay-day-trip', label: 'Crosswinds Tagaytay side trip' },
+      { slug: 'strawberry-picking-near-tagaytay', label: 'Strawberry picking near Tagaytay' },
+      { slug: 'picnic-grove-to-tagaytay-highlands', label: 'Picnic Grove to Tagaytay Highlands' },
+      { slug: 'picnic-grove-photo-spots', label: 'Best photo spots with Taal backdrop' },
+      { slug: 'picnic-grove-souvenir-shops', label: 'Souvenir & pasalubong shops' },
+    ],
+  },
+  {
+    title: 'Getting There & Practical',
+    links: [
+      { slug: 'manila-to-picnic-grove-commute', label: 'Manila to Picnic Grove commute' },
+      { slug: 'olivarez-plaza-to-picnic-grove', label: 'Olivarez Plaza to Picnic Grove' },
+      { slug: 'picnic-grove-parking-strategy', label: 'Parking strategy & peak hours' },
+      { slug: 'rainy-day-alternatives-near-picnic-grove', label: 'Rainy-day alternatives' },
+    ],
+  },
+  {
+    title: 'Itineraries & Traveler Types',
+    links: [
+      { slug: 'half-day-picnic-grove-itinerary', label: 'Half-day Picnic Grove itinerary' },
+      { slug: 'family-day-trip-picnic-grove', label: 'Family day trip plan' },
+      { slug: 'budget-500-php-picnic-grove', label: 'Picnic Grove on a 500 PHP budget' },
+      { slug: 'romantic-couple-spots-near-picnic-grove', label: 'Romantic spots for couples' },
+      { slug: 'weekend-staycation-near-picnic-grove', label: 'Weekend staycation nearby' },
+    ],
+  },
+];
+
+const hrefFor = (slug: string) => (slug === '' ? '/' : `/${slug}`);
+---
+
+<section
+  class:list={['explore-more', variant === 'sidebar' ? 'explore-more--sidebar' : 'explore-more--footer']}
+  aria-label="Explore more guides around Picnic Grove"
+>
+  <h2 class="explore-more__title">Explore More Around Picnic Grove</h2>
+  <div class="explore-more__grid">
+    {groups.map((g) => (
+      <nav class="explore-more__group" aria-label={g.title}>
+        <h3 class="explore-more__group-title">{g.title}</h3>
+        <ul class="explore-more__list">
+          {g.links
+            .filter((l) => l.slug !== current)
+            .map((l) => (
+              <li>
+                <a href={hrefFor(l.slug)}>{l.label}</a>
+              </li>
+            ))}
+        </ul>
+      </nav>
+    ))}
+  </div>
+</section>
+
+<style>
+  .explore-more {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--forest-200, #d6e3d2);
+    padding-top: 1.75rem;
+  }
+  .explore-more__title {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--forest-800, #1f3d1a);
+    margin: 0 0 1rem;
+  }
+  .explore-more__grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .explore-more__group-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--forest-700, #2f5a28);
+    margin: 0 0 0.5rem;
+  }
+  .explore-more__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .explore-more__list a {
+    color: var(--forest-700, #2f5a28);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .explore-more__list a:hover {
+    text-decoration: underline;
+  }
+  .explore-more--sidebar .explore-more__grid {
+    grid-template-columns: 1fr;
+  }
+</style>

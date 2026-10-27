@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { longTailPages } from '../data/longtail';
+
+export function getStaticPaths() {
+  return longTailPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+
+const breadcrumb = [
+  { name: 'Home', item: '/' },
+  { name: page.categoryLabel, item: page.categoryHref },
+  { name: page.title, item: `/${page.slug}` },
+];
+
+const faqJsonLd = {
+  '@type': 'FAQPage' as const,
+  mainEntity: page.faq.map(({ question, answer }) => ({
+    '@type': 'Question' as const,
+    name: question,
+    acceptedAnswer: {
+      '@type': 'Answer' as const,
+      text: answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  breadcrumb={breadcrumb}
+  faqJsonLd={faqJsonLd}
+  currentSlug={page.slug}
+  showExploreMore={true}
+>
+  <header class="sticky top-0 z-40 border-b border-forest-200/60 bg-cream/90 backdrop-blur">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+      <a href="/" class="flex items-center gap-2 font-serif text-lg font-bold text-forest-800">
+        <img src="/logo.svg" alt="" width="32" height="32" class="h-8 w-8" />
+        <span>Tagaytay Picnic Grove</span>
+      </a>
+      <a href="/" class="rounded-lg border border-forest-200 bg-white px-4 py-2 text-sm font-medium text-forest-800 hover:bg-forest-50">Guide home →</a>
+    </div>
+  </header>
+
+  <article class="lt-article mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <h1>{page.title}</h1>
+    <div class="lt-meta">
+      <span>Tagaytay Picnic Grove · {page.categoryLabel}</span>
+    </div>
+    <div set:html={page.body} />
+
+    <section id="faq" class="lt-faq" aria-label="Frequently asked questions">
+      <h2>Frequently Asked Questions</h2>
+      {page.faq.map((f) => (
+        <details class="lt-faq__item">
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+
+    <p class="lt-disclaimer">
+      This is an unofficial visitor guide. Entrance fees, rates, hours, distances and policies change without notice — confirm at the park gate, the official Tagaytay City Tourism portal, and PHIVOLCS for volcano alerts before you travel.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .lt-article {
+    color: #374151;
+    line-height: 1.7;
+  }
+  .lt-article h1 {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1f3d1a;
+    margin: 0 0 0.5rem;
+  }
+  .lt-meta {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+  }
+  .lt-article h2 {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1f3d1a;
+    margin: 2rem 0 0.75rem;
+  }
+  .lt-article h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2f5a28;
+    margin: 1.25rem 0 0.5rem;
+  }
+  .lt-article p {
+    margin: 0.75rem 0;
+  }
+  .lt-article ul,
+  .lt-article ol {
+    margin: 0.75rem 0;
+    padding-left: 1.4rem;
+  }
+  .lt-article li {
+    margin: 0.3rem 0;
+  }
+  .lt-article a {
+    color: #1d4ed8;
+    text-decoration: underline;
+  }
+  .lt-article a:hover {
+    color: #163ba8;
+  }
+  .quick-summary {
+    background: #f1f6ef;
+    border: 1px solid #d6e3d2;
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .quick-summary h3 {
+    margin-top: 0;
+  }
+  .fact-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+  }
+  .fact-table th,
+  .fact-table td {
+    border: 1px solid #d6e3d2;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .fact-table thead th {
+    background: #2f5a28;
+    color: #fff;
+    font-weight: 600;
+  }
+  .fact-table tbody tr:nth-child(even) {
+    background: #f6faf4;
+  }
+  .disclaimer-note {
+    font-size: 0.85rem;
+    color: #92400e;
+    background: #fef3e2;
+    border: 1px solid #fcd9a8;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin: 1.25rem 0;
+  }
+  .lt-faq {
+    margin-top: 2.5rem;
+    border-top: 1px solid #d6e3d2;
+    padding-top: 1.5rem;
+  }
+  .lt-faq h2 {
+    margin-top: 0;
+  }
+  .lt-faq__item {
+    border: 1px solid #d6e3d2;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    background: #fff;
+  }
+  .lt-faq__item summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #1f3d1a;
+  }
+  .lt-faq__item p {
+    margin: 0.6rem 0 0;
+  }
+  .lt-disclaimer {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: #6b7280;
+    border-top: 1px dashed #d6e3d2;
+    padding-top: 1rem;
+  }
+</style>

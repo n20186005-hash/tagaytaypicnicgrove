@@ -295,6 +295,15 @@ export interface UITranslations {
   language: {
     switcher: string;
   };
+  hub: {
+    title: string;
+    intro: string;
+    plan: string;
+    eat: string;
+    things: string;
+    getting: string;
+    itineraries: string;
+  };
 }
 
 export interface DataTranslations {

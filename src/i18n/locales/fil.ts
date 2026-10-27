@@ -310,6 +310,15 @@ export const fil: FullTranslations = {
     language: {
       switcher: 'Wika',
     },
+    hub: {
+      title: 'Higit Pang Gabay sa Paligid ng Picnic Grove',
+      intro: 'Mga nakatuon at praktikal na gabay sa pagpaplano, pagkain, malapit na spots, pagpunta, at mga itinerary — lahat nakapalibot sa Picnic Grove.',
+      plan: 'Planuhin ang Biyahe',
+      eat: 'Pagkain at Inumin Malapit sa Picnic Grove',
+      things: 'Mga Gawain at Malapit na Lugar',
+      getting: 'Paano Pumunta at Praktikal na Tips',
+      itineraries: 'Mga Itinerary at Uri ng Traveller',
+    },
   },
   data: {
     siteConfig: {
@@ -377,11 +386,11 @@ export const fil: FullTranslations = {
       },
       {
         question: 'Mayroon bang paradahan? Libre ba ito?',
-        answer: 'Mayroong itinalagang bayad na paradahan malapit sa pasukan. Ang mga sasakyan ay karaniwang nagbabayad ng flat na bayad; ang mga bus at van ay nagbabayad ng mas mataas na rate. Ang paradahan para sa motorsiklo ay magkahiwalay. Sa mga katapusan ng linggo at pista opisyal, mabilis mapuno ang paradahan (kadalasan bago mag-10:00 AM), kaya dumating nang maaga o maging handang gumamit ng alternatibong paradahan sa gilid ng kalsada (pinapatakbo ng mga lokal na residente, sa sarili mong panganib).',
+        answer: 'Hindi libre ang paradahan — may gate na bayad na paradahan sa tabi ng pangunahing pasukan na may flat-rate na bayad bawat sasakyan. Ang mga kotse, SUV at van ay iisang rate, ang mga bus at coaster ay mas mataas, at ang motorsiklo ay may hiwalay na lugar. Nagbabago ang mga rate nang walang abiso, kaya ituring lamang na sanggunian ang anumang presyo online at bayaran ang nakapaskil na halaga sa gate. Sa weekend at holiday, madalas mapuno ang lot bago mag-10:00 ng umaga; dumating nang maaga o gumamit ng paradahan sa gilid ng kalsada sa sarili mong panganib.',
       },
       {
-        question: 'Pinapayagan ba ang mga alagang hayop sa loob ng parke?',
-        answer: 'Ang mga alagang hayop ay karaniwang pinapayagan kapag nakatali at nasa ilalim ng pangangasiwa. Mangyaring maglinis pagkatapos ng iyong alagang hayop. Tandaan na ang parke ay mayroon ding mga kabayo at iba pang mga hayop, kaya panatilihin ang ligtas na distansya. Para sa pinakabagong patakaran, makipag-ugnayan sa Tagaytay City Tourism o suriin ang mga kamakailang review sa Google.',
+        question: 'Pinapayagan ba ang mga alagang hayop / aso? May patakaran ba para sa pets?',
+        answer: 'Oo — ang Picnic Grove ay karaniwang dog-friendly. Ang mga alagang hayop at aso ay pinapayagan sa loob ng parke hangga’t nakatali at nasa ilalim ng pangangasiwa, at dapat maglinis ang may-ari pagkatapos ng kanilang alagang hayop. Panatilihin ang ligtas na distansya mula sa mga kabayo at iba pang hayop ng parke. Dahil maaaring magbago ang pets policy, kumpirmahin ang pinakabagong mga tuntunin para sa aso at alagang hayop sa Tagaytay City Tourism o suriin ang mga kamakailang review sa Google bago mo dalhin ang iyong aso.',
       },
       {
         question: 'Ang parke ba ay maaaring pasukin ng naka-wheelchair?',
@@ -435,6 +444,22 @@ export const fil: FullTranslations = {
         question: 'Angkop ba ang Picnic Grove para sa mga bata (pasyalan for kids)?',
         answer: 'Oo — isa ito sa pinakamadaling puntahan sa Tagaytay para sa pamilya: playground, pony ride at pagsakay sa kabayo, banayad na cable car, maikling bahagi ng eco-trail, malalawak na damuhan, at may lilim na cottage para sa piknik ng pamilya. Magdala ng manipis na jacket (mas malamig sa tagaytay kaysa Maynila), pera sa maliliit na perang papel, at dumating nang maaga sa weekend para makakuha ng cottage at slot sa paradahan.',
         },
+      {
+        question: 'Magkano ang upa sa cottage / hut sa Tagaytay Picnic Grove?',
+        answer: 'Ang mga cottage ng piknik (bahay kubo / nipa huts) ay inuupahan bawat araw, hindi bawat tao. Ang mga rate ay humigit-kumulang PHP 150–600 depende sa laki, lilim at tanawin. Ang maliliit na hut para sa 4–6 na tao ay nasa mababang dulo; ang mas malaki o may tanawin na cottage ay mas mahal. Bawat isa ay may mesa, bangko at itinalagang lugar para sa BBQ / ihawan para sa iyong piknik ng pamilya o barkada. Walang pampublikong online na booking — unang dumating, unang inuupahan, kaya dumating nang maaga sa weekend. Kumpirmahin sa gate ang kasalukuyang upa sa cottage.',
+      },
+      {
+        question: 'Magkano ang zipline sa Tagaytay Picnic Grove?',
+        answer: 'Ang ridge zipline ay isa sa mga pinakasikat na bayad na aktibidad. Ang mga rate ay humigit-kumulang PHP 200–300 bawat ride, kadalasang bahagyang mas mataas sa weekend at pista; ang ilang package ay may kasamang souvenir photo. May mga limitasyon sa edad, taas at timbang na ipinapatupad sa lugar, at maaaring huminto ang ride sa malakas na ulan o hangin. Kumpirmahin sa activity booth ang kasalukuyang zipline fee at oras ng pagpapatakbo pagdating mo.',
+      },
+      {
+        question: 'Magkano ang pagsakay sa kabayo sa Picnic Grove?',
+        answer: 'Ang mga gabay na pagsakay sa kabayo at pony ay sumusunod sa itinalagang landas malapit sa ridge. Ang mga rate ay humigit-kumulang PHP 150–250 bawat oras; ang maikling pony ride para sa mga bata ay available malapit sa pasukan. Ang presyo at haba ng ruta ay nag-iiba ayon sa handler, kaya magkasundo sa rate at tagal bago sumakay. Kumpirmahin sa lugar ang kasalukuyang presyo ng pagsakay sa kabayo.',
+      },
+      {
+        question: '“Picnic Grove” ba o “Picnic Groove” Tagaytay?',
+        answer: 'Ito ay Picnic Grove (G-r-o-v-e) — isang parke sa tagaytay at destinasyon para sa piknik sa Tagaytay Ridge sa Cavite, na may tanaw na Taal Lake at Bulkang Taal. Ang “Picnic Groove” ay isang karaniwang maling spelling; pareho silang tumutukoy sa parehong Tagaytay Picnic Grove na pinamamahalaan ng Tagaytay City.',
+      },
         ],
     reviews: {
       positive: [
