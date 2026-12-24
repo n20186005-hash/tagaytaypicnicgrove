@@ -1,4 +1,3 @@
-import { weatherAdviceHtml, weatherSummaryLine } from './weather-advice-view';
 import {
   activitiesRowsHtml,
   audienceRoutesHtml,
@@ -38,8 +37,6 @@ import {
   setLanguage,
   applyLanguage,
   getInitialLanguage,
-  getStoredLanguage,
-  DEFAULT_LANGUAGE,
   SUPPORTED_LANGUAGES,
   type LanguageCode,
 } from './i18n';
@@ -53,14 +50,6 @@ declare global {
     __TPG_MAPS_URL__?: string;
     __TPG_HERO_URL__?: string;
     __TPG_ENTITY__?: { plusCode?: string; latitude?: number; longitude?: number };
-    __TPG_WEATHER__?: {
-      current?: Record<string, any>;
-      daily?: Array<Record<string, any>>;
-      updatedAt?: string;
-      source?: string;
-    };
-    __TPG_WEATHER_URL__?: string;
-    __TPG_RENDER_WEATHER__?: () => void;
   }
 }
 
@@ -186,85 +175,6 @@ function renderSources(lang: LanguageCode) {
   const list = document.getElementById('sources-list');
   if (!list) return;
   list.innerHTML = sourcesHtml(data);
-}
-
-function codeInfo(data: any, code: any) {
-  const map = data.weatherCodes || {};
-  return map[String(code)] || { label: '', icon: '⛅' };
-}
-
-function weatherRow(dt: string, dd: string) {
-  return `<div><dt class="text-muted">${esc(dt)}</dt><dd class="font-semibold text-charcoal">${esc(dd)}</dd></div>`;
-}
-
-function renderWeather(lang: LanguageCode) {
-  const ui = getUI(lang);
-  const data = getData(lang);
-  const w = window.__TPG_WEATHER__;
-  if (!w) return;
-  const t = ui.weather || {};
-  const c = w.current || {};
-  const days = w.daily || [];
-  const today = days[0] || {};
-  const icon0 = codeInfo(data, c.weatherCode);
-
-  const cur = document.getElementById('weather-current');
-  if (cur) {
-    cur.innerHTML = `
-      <div class="rounded-2xl bg-forest-50 p-6 ring-1 ring-forest-100">
-        <div class="flex items-center gap-4">
-          <span class="text-4xl">${esc(icon0.icon)}</span>
-          <div>
-            <div class="font-serif text-3xl font-bold text-forest-800">${Math.round(Number(c.temperature ?? 0))}°C</div>
-            <div class="text-sm text-muted">${esc(icon0.label)}</div>
-          </div>
-        </div>
-        <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
-          ${weatherRow(t.feelsLike || 'Feels like', `${Math.round(Number(c.apparentTemperature ?? 0))}°C`)}
-          ${weatherRow(t.humidity || 'Humidity', `${c.humidity ?? '-'}%`)}
-          ${weatherRow(t.wind || 'Wind', `${c.windSpeed ?? '-'} km/h`)}
-          ${weatherRow(t.gust || 'Gusts', `${c.windGust ?? '-'} km/h`)}
-          ${weatherRow(t.rain || 'Rain', `${c.precipitation ?? 0} mm`)}
-          ${weatherRow(t.rainChance || 'Rain chance', `${today.precipitationProbability ?? 0}%`)}
-        </dl>
-      </div>
-      <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-forest-100 lg:col-span-2">
-        <p class="text-sm font-medium text-charcoal">${esc(weatherSummaryLine(w, t, data.weatherCodes || {}))}</p>
-        <p class="mt-2 font-semibold text-forest-800">${esc(
-          (Number(today.precipitationProbability ?? 0) >= 60 ? t.umbrellaYes : t.umbrellaNo) || ''
-        )}</p>
-        <dl class="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-          ${weatherRow(t.sunrise || 'Sunrise', String(today.sunrise || '-'))}
-          ${weatherRow(t.sunset || 'Sunset', String(today.sunset || '-'))}
-          ${weatherRow(t.uv || 'UV index', String(today.uvIndexMax ?? '-'))}
-          ${weatherRow(t.updated || 'Updated', esc(w.updatedAt ? new Date(w.updatedAt).toLocaleString([lang === 'fil' ? 'fil-PH' : 'en-PH']) : '-'))}
-        </dl>
-        <p class="mt-4 text-sm text-muted">${esc(t.note || '')}</p>
-      </div>`;
-  }
-
-  const fc = document.getElementById('weather-forecast');
-  if (fc) {
-    fc.innerHTML = days
-      .map((d: any) => {
-        const info = codeInfo(data, d.weatherCode);
-        return `
-      <div class="rounded-2xl border border-forest-100 bg-white p-4 text-center shadow-sm">
-        <div class="text-xs font-semibold text-forest-800">${esc(d.weekday || '')}</div>
-        <div class="mt-1 text-xs text-muted">${esc(String(d.date || '').slice(5))}</div>
-        <div class="mt-2 text-2xl">${esc(info.icon)}</div>
-        <div class="mt-2 font-semibold text-charcoal">${Math.round(Number(d.tempMax ?? 0))}° / ${Math.round(Number(d.tempMin ?? 0))}°</div>
-        <div class="mt-1 text-xs text-muted">💧 ${d.precipitationProbability ?? 0}%</div>
-        <div class="text-xs text-muted">${esc(String(d.precipitation ?? 0))} mm</div>
-      </div>`;
-      })
-      .join('');
-  }
-
-  const advice = document.getElementById('weather-advice');
-  if (advice) {
-    advice.innerHTML = weatherAdviceHtml(w, t, data.weatherAdvice || {});
-  }
 }
 
 function renderSeasonStrategy(lang: LanguageCode) {
@@ -454,7 +364,6 @@ function renderAll(lang: LanguageCode) {
   renderReviews(lang);
   renderHistory(lang);
   renderSources(lang);
-  renderWeather(lang);
   renderSeasonStrategy(lang);
   renderTransportGuide(lang);
   renderServices(lang);
@@ -471,7 +380,4 @@ document.addEventListener('DOMContentLoaded', () => {
   bindLanguageSwitcher(initial);
   renderAll(initial);
 
-  window.__TPG_RENDER_WEATHER__ = () => {
-    renderWeather(getStoredLanguage() || DEFAULT_LANGUAGE);
-  };
 });

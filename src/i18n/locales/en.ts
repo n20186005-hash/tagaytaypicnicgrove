@@ -107,6 +107,25 @@ export const en: FullTranslations = {
       notesLabel: 'Notes',
       tipsTitle: 'Practical tips for every route',
     },
+    visitor: {
+      "weather": "Tagaytay City weather and Taal Volcano advisories",
+      "forecast": "Tagaytay City forecast from PAGASA",
+      "alerts": "PHIVOLCS Taal Volcano advisories",
+      "weatherLead": "Check the city forecast and volcano advisories before you leave. Confirm park closures and access with Tagaytay City Tourism.",
+      "tour": "Guided Tagaytay day tour from Makati",
+      "itinerary": "The English-language tour takes about 5 hours. The itinerary lists about 1 hour each at Tagaytay Picnic Grove and People’s Park in the Sky, with admission included at both stops.",
+      "meeting": "Meet in the City Garden GRAND Hotel lobby in Makati and return to the same lobby. Lunch is not included. Confirm meal arrangements before booking. Viator lists the tour as not wheelchair accessible.",
+      "booking": "Check dates on Viator",
+      "commission": "We may earn a commission if you book through this link.",
+      "self": "Plan a self-guided visit",
+      "official": "Official Tagaytay City tourism",
+      "map": "Load Google Map",
+      "mapNotice": "Loading the map connects your browser to Google.",
+      "privacy": "Privacy choices",
+      "privacyNote": "Optional Google Analytics measures guide usage and sends browsing and device information to Google. Your choice is saved in this browser. External services such as Viator and Google Maps apply their own privacy policies when you use them.",
+      "allow": "Allow analytics",
+      "decline": "Decline analytics"
+    },
     weather: {
       title: 'Weather Now & 7-Day Forecast for Tagaytay Ridge',
       subtitle:
@@ -162,7 +181,7 @@ export const en: FullTranslations = {
     services: {
       title: 'Visitor Services & Facilities Nearby',
       subtitle:
-        'This guide is independent and non-commercial: we describe facility types and typical price bands, never individual businesses. Confirm opening hours locally before you rely on any of them.',
+        "This independent guide describes the types of facilities and typical price ranges. Confirm opening hours locally before your visit.",
       whereLabel: 'Where you will find it',
       tipsLabel: 'What to know',
     },
@@ -305,7 +324,7 @@ export const en: FullTranslations = {
       },
       disclaimerTitle: 'Non-official Disclaimer',
       disclaimerBody: 'This is an independent, non-official visitor guide. It is not affiliated with, endorsed by, or connected to the Tagaytay City government, the Tagaytay City Tourism Office, the Philippine Department of Tourism (DoT), or any operating tenant at the park. Prices, hours, policies, availability, activity offerings, and opening status are for general reference only and change without notice — you must always verify the latest information directly with official sources before your visit.',
-      madeFor: 'Made for planning purposes. No part of this page uploads your photos, checklist, or any device data.',
+      madeFor: "Made for trip planning. Your photos and checklist stay on your device.",
     },
     language: {
       switcher: 'Language',
@@ -406,7 +425,7 @@ export const en: FullTranslations = {
       },
       {
         question: 'Is it safe to visit given Taal Volcano activity?',
-        answer: 'Safety depends on the current PHIVOLCS alert level. When Taal Volcano is at Alert Level 0 or 1, Tagaytay Picnic Grove operates normally. Higher alert levels may trigger temporary park closures. Always check the PHIVOLCS website and Google Maps reviews for the latest situation before you travel.',
+        answer: "Check the latest PHIVOLCS Taal Volcano bulletin and local closure notices before visiting. Follow official instructions and confirm park access with Tagaytay City Tourism.",
       },
       {
         question: 'What should I wear or bring?',
@@ -606,7 +625,7 @@ export const en: FullTranslations = {
         season: 'Cool dry season',
         months: 'December – February',
         weather: '26–27 °C daytime highs, 17–18 °C nights, roughly 4–8 rain days per month and the lowest rainfall of the year. Morning inversions can put a thin cloud layer over the lake, but the Taal view is at its most reliable.',
-        volcano: 'Low humidity and stable air give the widest, sharpest view of Volcano Island. PHIVOLCS alert level is the only thing that can close the park in this window.',
+        volcano: 'Low humidity and stable air give the widest, sharpest view of Volcano Island.',
         nature: 'Pine and acacia scrub stays green from the previous monsoon; migrating birds pass through and mornings are full of calls. Bring binoculars for ridge-side birdwatching.',
         advice: 'Peak season for a reason. Book accommodation and cottages in advance, arrive before 09:00 on weekends, and carry a jacket — it drops several degrees after 17:00.',
       },
@@ -930,7 +949,7 @@ export const en: FullTranslations = {
     sources: [
       { name: 'Tagaytay City Citizen Charter (2024), pp. 184–189', url: 'https://tagaytay.gov.ph/pdf/CityGovernmentofTagaytay_CC_20240327.pdf', note: 'Entrance: PHP 75 per guest; facility-use rates: PHP 150, 250, 400 or 600. Checked 2026-10-18; confirm current rates at the gate.' },
       { name: 'PAGASA — climate normals & tropical cyclone bulletins', url: 'https://www.pagasa.dost.gov.ph/', note: 'Seasonal climate normals (1991–2020) and storm advisories referenced in the season strategy table.' },
-      { name: 'Open-Meteo — point forecast for the park coordinates', url: 'https://open-meteo.com/', note: 'Current conditions and the 7-day forecast values shown on this page.' },
+      { name: "Tagaytay City forecast from PAGASA", url: "https://pagasa.dost.gov.ph/weather/weather-outlook-selected-philippine-cities#:~:text=Tagaytay%20City", note: "Official local forecast for Tagaytay City." },
       { name: 'Google Maps — Tagaytay Picnic Grove listing', url: 'https://maps.app.goo.gl/oM7D9qUjFvZbXdNj8', note: 'Coordinates, directions, opening status, photos and user reviews; rating and review count checked 2026-10-18.' },
       { name: 'Tagaytay City Official Portal (City Tourism)', url: 'https://www.tagaytay.gov.ph/tourism.html', note: 'City government tourism information; current access announcements may change.' },
       { name: 'PHIVOLCS (Philippine Institute of Volcanology and Seismology)', url: 'https://www.phivolcs.dost.gov.ph/', note: 'Current Taal Volcano alert level and advisories.' },

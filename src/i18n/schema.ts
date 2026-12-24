@@ -1,4 +1,5 @@
 export interface UITranslations {
+  visitor: Record<'weather' | 'forecast' | 'alerts' | 'weatherLead' | 'tour' | 'itinerary' | 'meeting' | 'booking' | 'commission' | 'self' | 'official' | 'map' | 'mapNotice' | 'privacy' | 'privacyNote' | 'allow' | 'decline', string>;
   nav: {
     overview: string;
     fees: string;

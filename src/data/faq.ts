@@ -47,7 +47,7 @@ export const faqItems: FAQItem[] = [
   {
     question: 'Is it safe to visit given Taal Volcano activity?',
     answer:
-      'Safety depends on the current PHIVOLCS alert level. When Taal Volcano is at Alert Level 0 or 1, Tagaytay Picnic Grove operates normally. Higher alert levels may trigger temporary park closures. Always check the PHIVOLCS website and Google Maps reviews for the latest situation before you travel.',
+      "Check the latest PHIVOLCS Taal Volcano bulletin and local closure notices before visiting. Follow official instructions and confirm park access with Tagaytay City Tourism.",
   },
   {
     question: 'What should I wear or bring?',

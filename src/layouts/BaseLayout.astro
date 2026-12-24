@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import ExploreMore from '../components/ExploreMore.astro';
+import PrivacyChoices from '../components/PrivacyChoices.astro';
 import { siteConfig, attraction, mapsUrl, entity } from '../config';
 
 export interface Crumb {
@@ -214,11 +215,6 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': jsonLdGraph };
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
 
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.ga4Id}`}></script>
-    <script is:inline set:html={`window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', ${JSON.stringify(siteConfig.ga4Id)}, { anonymize_ip: true });`}></script>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -242,6 +238,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': jsonLdGraph };
       <slot />
       {showExploreMore && <ExploreMore current={currentSlug} />}
     </main>
+    <PrivacyChoices ga4Id={siteConfig.ga4Id} />
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {

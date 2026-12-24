@@ -1,5 +1,5 @@
 /* Tagaytay Picnic Grove — service worker (PWA) */
-const CACHE_NAME = 'tpg-cache-v1';
+const CACHE_NAME = 'tpg-cache-v2';
 const OFFLINE_URL = '/';
 
 const PRECACHE_URLS = ['/', '/manifest.webmanifest', '/favicon.svg', '/logo.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png'];

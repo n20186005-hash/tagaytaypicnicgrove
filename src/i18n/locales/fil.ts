@@ -107,6 +107,25 @@ export const fil: FullTranslations = {
       notesLabel: 'Mga tala',
       tipsTitle: 'Praktikal na mga tip para sa bawat ruta',
     },
+    visitor: {
+      "weather": "Panahon sa Tagaytay City at mga abiso sa Bulkang Taal",
+      "forecast": "Pagtataya ng PAGASA para sa Tagaytay City",
+      "alerts": "Mga abiso ng PHIVOLCS sa Bulkang Taal",
+      "weatherLead": "Tingnan ang pagtataya ng panahon at mga abiso sa bulkan bago bumiyahe. Kumpirmahin sa Tagaytay City Tourism kung bukas ang parke at kung may limitasyon sa pagpasok.",
+      "tour": "Guided day tour sa Tagaytay mula sa Makati",
+      "itinerary": "Humigit-kumulang 5 oras ang tour sa Ingles. May halos 1 oras sa bawat destinasyon, Tagaytay Picnic Grove at People’s Park in the Sky, at kasama ang bayad sa pagpasok sa parehong lugar.",
+      "meeting": "Magkita sa lobby ng City Garden GRAND Hotel sa Makati at doon din babalik. Hindi kasama ang tanghalian. Kumpirmahin ang mga detalye tungkol sa pagkain bago mag-book. Ayon sa Viator, hindi angkop ang tour sa mga gumagamit ng wheelchair.",
+      "booking": "Tingnan ang mga petsa sa Viator",
+      "commission": "Maaari kaming kumita ng komisyon kung magbu-book ka gamit ang link na ito.",
+      "self": "Magplano ng sariling pagbisita",
+      "official": "Opisyal na turismo ng Tagaytay City",
+      "map": "I-load ang Google Map",
+      "mapNotice": "Kokonekta sa Google ang browser mo kapag ni-load mo ang mapa.",
+      "privacy": "Mga pagpipilian sa privacy",
+      "privacyNote": "Opsyonal ang Google Analytics. Sinusukat nito ang paggamit ng gabay at nagpapadala sa Google ng impormasyon tungkol sa iyong pag-browse at device. Naka-save sa browser na ito ang pinili mo. May sariling patakaran sa privacy ang Viator at Google Maps kapag ginamit mo ang mga ito.",
+      "allow": "Payagan ang analytics",
+      "decline": "Tanggihan ang analytics"
+    },
     weather: {
       title: 'Kasalukuyang Panahon at 7-Araw na Pagtataya sa Tagaytay Ridge',
       subtitle:
@@ -162,7 +181,7 @@ export const fil: FullTranslations = {
     services: {
       title: 'Mga Pasilidad at Serbisyo para sa mga Bisita',
       subtitle:
-        'Ang gabay na ito ay independiyente at hindi komersyal: inilalarawan namin ang mga uri ng pasilidad at karaniwang saklaw ng presyo, hindi mga partikular na negosyo. Kumpirmahin ang oras ng pagbukas bago umasa dito.',
+        "Inilalarawan ng independiyenteng gabay na ito ang mga uri ng pasilidad at karaniwang saklaw ng presyo. Kumpirmahin ang oras ng pagbukas bago pumunta.",
       whereLabel: 'Kung saan ito matatagpuan',
       tipsLabel: 'Dapat malaman',
     },
@@ -305,7 +324,7 @@ export const fil: FullTranslations = {
       },
       disclaimerTitle: 'Paunawa na Hindi Opisyal',
       disclaimerBody: 'Ito ay isang independyente at hindi opisyal na gabay sa pagbisita. Hindi ito kaanib, kinikilala, o konektado sa pamahalaan ng Lungsod ng Tagaytay, sa Tanggapan ng Turismo ng Lungsod ng Tagaytay, sa Kagawaran ng Turismo ng Pilipinas (DoT), o sa sinumang nagpapatakbong nangungupahan sa parke. Ang mga presyo, oras, patakaran, kakayahang magamit, mga alok na aktibidad, at katayuan ng pagbubukas ay para sa pangkalahatang sanggunian lamang at maaaring magbago nang walang abiso — dapat mong laging kumpirmahin ang pinakabagong impormasyon nang direkta sa mga opisyal na pinagmumulan bago ang iyong pagbisita.',
-      madeFor: 'Ginawa para sa layunin ng pagpaplano. Walang bahagi ng pahinang ito ang nag-a-upload ng iyong mga larawan, checklist, o anumang datos ng device.',
+      madeFor: "Para sa pagpaplano ng biyahe. Nananatili sa iyong device ang mga larawan at checklist mo.",
     },
     language: {
       switcher: 'Wika',
@@ -406,7 +425,7 @@ export const fil: FullTranslations = {
       },
       {
         question: 'Ligtas bang bumisita dahil sa aktibidad ng Bulkang Taal?',
-        answer: 'Ang kaligtasan ay nakadepende sa kasalukuyang antas ng alerto ng PHIVOLCS. Kapag ang Bulkang Taal ay nasa Alert Level 0 o 1, ang Tagaytay Picnic Grove ay nagpapatakbo nang normal. Ang mas mataas na antas ng alerto ay maaaring magdulot ng pansamantalang pagsasara ng parke. Laging suriin ang website ng PHIVOLCS at mga review sa Google Maps para sa pinakabagong sitwasyon bago maglakbay.',
+        answer: "Tingnan ang pinakabagong bulletin ng PHIVOLCS tungkol sa Bulkang Taal at mga lokal na abiso ng pagsasara bago bumisita. Sundin ang mga opisyal na tagubilin at kumpirmahin sa Tagaytay City Tourism kung bukas ang parke.",
       },
       {
         question: 'Ano ang dapat isuot o dalhin?',
@@ -614,7 +633,7 @@ export const fil: FullTranslations = {
         season: 'Malamig na tuyong panahon',
         months: 'Disyembre – Pebrero',
         weather: '26–27 °C sa araw, 17–18 °C sa gabi, humigit-kumulang 4–8 araw ng ulan bawat buwan at pinakamababang dami ng ulan sa taon. Maaaring may manipis na ulap sa ibabaw ng lawa sa umaga, ngunit pinaka-maaasahan ang tanawin ng Taal.',
-        volcano: 'Dahil sa mababang halumigmig at matatag na hangin, pinakamalawak at pinakamalinaw ang tanawin ng Volcano Island. Ang antas ng alerto ng PHIVOLCS ang tanging maaaring magsara ng parke sa panahong ito.',
+        volcano: 'Dahil sa mababang halumigmig at matatag na hangin, pinakamalawak at pinakamalinaw ang tanawin ng Volcano Island.',
         nature: 'Ang mga pine at acacia ay nananatiling berde mula sa nakaraang monsoon; dumadaan ang mga ibong naglilipat at maingay ang umaga. Magdala ng binocular para sa birdwatching sa gulod.',
         advice: 'Peak season sa tamang dahilan. Mag-book nang maaga ng matutuluyan at cottage, dumating bago mag-09:00 tuwing katapusan ng linggo, at magdala ng jacket — bumababa ang temperatura pagkatapos ng 17:00.',
       },
@@ -938,7 +957,7 @@ export const fil: FullTranslations = {
     sources: [
       { name: 'Tagaytay City Citizen Charter (2024), pp. 184–189', url: 'https://tagaytay.gov.ph/pdf/CityGovernmentofTagaytay_CC_20240327.pdf', note: 'Entrance: PHP 75 per guest; facility-use rates: PHP 150, 250, 400 or 600. Checked 2026-10-18; confirm current rates at the gate.' },
       { name: 'PAGASA — mga climate normal at bulletin ng tropical cyclone', url: 'https://www.pagasa.dost.gov.ph/', note: 'Mga seasonal climate normal (1991–2020) at abiso ng bagyo na ginamit sa talahanayan ng estratehiya ayon sa panahon.' },
-      { name: 'Open-Meteo — pagtataya para sa mga coordinate ng parke', url: 'https://open-meteo.com/', note: 'Kasalukuyang lagay ng panahon at mga halaga ng 7-araw na pagtataya na ipinapakita sa pahinang ito.' },
+      { name: "Pagtataya ng PAGASA para sa Tagaytay City", url: "https://pagasa.dost.gov.ph/weather/weather-outlook-selected-philippine-cities#:~:text=Tagaytay%20City", note: "Opisyal na pagtataya para sa Tagaytay City." },
       { name: 'Google Maps — listing ng Tagaytay Picnic Grove', url: 'https://maps.app.goo.gl/oM7D9qUjFvZbXdNj8', note: 'Mga koordinata, direksyon, katayuan ng pagbukas, larawan at mga review ng gumagamit; rating at bilang ng review na naka-sync noong Setyembre 2026.' },
       { name: 'Opisyal na Portal ng Lungsod ng Tagaytay (City Tourism)', url: 'https://www.tagaytay.gov.ph/tourism.html', note: 'Opisyal na pahina ng parke — sanggunian ng mga aktibidad at rate (may ilang numerong luma na).' },
       { name: 'PHIVOLCS (Philippine Institute of Volcanology and Seismology)', url: 'https://www.phivolcs.dost.gov.ph/', note: 'Kasalukuyang antas ng alerto ng Bulkang Taal at mga abiso.' },
