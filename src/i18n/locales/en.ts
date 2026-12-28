@@ -331,6 +331,7 @@ export const en: FullTranslations = {
     },
     hub: {
       title: 'Explore More Guides Around Picnic Grove',
+      travelMap: 'See the Tagaytay travel map',
       intro: 'Focused, practical guides to planning, eating, nearby spots, getting there, and itineraries — all built around Picnic Grove.',
       plan: 'Plan Your Visit',
       eat: 'Eat & Drink Near Picnic Grove',

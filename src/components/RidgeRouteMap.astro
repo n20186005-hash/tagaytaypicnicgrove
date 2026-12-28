@@ -1,0 +1,94 @@
+<figure class="ridge-map">
+  <svg viewBox="0 0 288 402" role="img" aria-labelledby="ridge-title ridge-description">
+    <title id="ridge-title">Five routes along the Tagaytay ridge</title>
+    <desc id="ridge-description">The lake lies south of the ridge. People’s Park, Picnic Grove and Museo Orlina are east of central Tagaytay. Sky Ranch, Puzzle Mansion and Mahogany Market are to the west. Paradizoo is farther northwest in Mendez, and Sonya’s Garden is southwest in Alfonso. The inset shows the three stops within Picnic Grove. Ordered stops follow the map in text.</desc>
+    <rect width="288" height="402" rx="16" fill="#f8f5e8" />
+    <path d="M95 222 Q113 216 131 222T171 211T199 199T238 206T288 193V284H102Q92 267 101 251T95 222Z" fill="#dcecf3" />
+    <path class="ridge" d="M36 171 98 158 122 134 146 112 180 104 224 107 253 73" />
+    <path class="route heritage" d="M126 79 181 88 206 76 251 63" />
+    <path class="route lake" d="M251 68 226 115 191 119 148 130 96 168" />
+    <path class="route family" d="M226 122 190 130 152 142 100 176 36 166" />
+    <path class="route countryside" d="M75 111 33 83 17 127 16 202 46 226" />
+    <circle cx="126" cy="79" r="5" class="marker heritage" />
+    <circle cx="181" cy="88" r="5" class="marker heritage" />
+    <circle cx="251" cy="65" r="6" class="marker lake" />
+    <circle cx="226" cy="118" r="6" class="marker lake" />
+    <circle cx="98" cy="172" r="6" class="marker family" />
+    <circle cx="36" cy="166" r="5" class="marker family" />
+    <circle cx="75" cy="111" r="5" class="marker countryside" />
+    <circle cx="33" cy="83" r="5" class="marker countryside" />
+    <circle cx="46" cy="226" r="5" class="marker countryside" />
+    <text x="18" y="26">N ↑</text>
+    <text x="22" y="70">Paradizoo</text>
+    <text x="115" y="51" text-anchor="middle">Pink Sisters</text>
+    <text x="166" y="72" text-anchor="middle">Museo Orlina</text>
+    <text x="270" y="37" text-anchor="end">People’s Park</text>
+    <text x="270" y="53" text-anchor="end">in the Sky</text>
+    <text x="75" y="129" text-anchor="middle">Mahogany</text>
+    <text x="75" y="145" text-anchor="middle">Market</text>
+    <text x="268" y="145" text-anchor="end">Picnic Grove</text>
+    <text x="17" y="198">Puzzle Mansion</text>
+    <text x="133" y="183">Sky Ranch</text>
+    <text x="22" y="247">Sonya’s</text>
+    <text x="22" y="263">Garden</text>
+    <path d="M180 256l16-15 19 15Z" fill="#98aa8f" />
+    <text x="202" y="231" text-anchor="middle">Taal Lake</text>
+    <text x="202" y="273" text-anchor="middle">Volcano Island</text>
+
+    <rect x="9" y="290" width="270" height="103" rx="10" fill="#e8efdf" />
+    <text x="20" y="312">Inside Picnic Grove · walking link</text>
+    <path class="route nature" d="M49 343 Q93 323 143 343 T237 343" />
+    <circle cx="49" cy="343" r="5" class="marker nature" />
+    <circle cx="143" cy="343" r="5" class="marker nature" />
+    <circle cx="237" cy="343" r="5" class="marker nature" />
+    <text x="49" y="369" text-anchor="middle">Picnic lawn</text>
+    <text x="143" y="369" text-anchor="middle">Eco-Trail</text>
+    <text x="237" y="369" text-anchor="middle">Lake decks</text>
+  </svg>
+  <figcaption>Illustrated map. Positions are approximate and routes are shown schematically. Use signed roads and paths to navigate.</figcaption>
+</figure>
+
+<style>
+  .ridge-map {
+    margin: 0;
+    width: 100%;
+    max-width: 30rem;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  text {
+    fill: #203923;
+    font: 600 13.5px system-ui, sans-serif;
+  }
+  .ridge {
+    fill: none;
+    stroke: #ddd4b8;
+    stroke-linecap: round;
+    stroke-width: 16;
+  }
+  .route {
+    fill: none;
+    stroke: var(--route-color);
+    stroke-width: 2.5;
+    stroke-dasharray: 4 4;
+    stroke-linecap: round;
+  }
+  .marker {
+    fill: var(--route-color);
+    stroke: #f8f5e8;
+    stroke-width: 1.4;
+  }
+  .heritage { --route-color: #803450; }
+  .nature { --route-color: #27643b; }
+  .lake { --route-color: #165d8a; }
+  .family { --route-color: #985015; }
+  .countryside { --route-color: #62399b; }
+  figcaption {
+    color: #475145;
+    font-size: 0.875rem;
+    margin-top: 0.75rem;
+  }
+</style>
