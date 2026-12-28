@@ -1,0 +1,164 @@
+---
+import RidgeRouteMap from './RidgeRouteMap.astro';
+import { faq as enFaq, mapDescription, mapPaths, mapTitle, routes as enRoutes } from '../data/travel-map';
+import { filDescription, filFaq, filRoutes, filTitle } from '../data/travel-map.fil';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props { language: 'en' | 'fil' }
+const { language } = Astro.props;
+const fil = language === 'fil';
+const title = fil ? filTitle : mapTitle;
+const description = fil ? filDescription : mapDescription;
+const routes = fil ? filRoutes : enRoutes;
+const faq = fil ? filFaq : enFaq;
+const breadcrumb = [
+  { name: fil ? 'Gabay sa Picnic Grove' : 'Picnic Grove guide', item: '/' },
+  { name: fil ? 'Mapa ng Tagaytay' : 'Tagaytay travel map', item: mapPaths[language] },
+];
+const alternates = [
+  { lang: 'en', href: mapPaths.en },
+  { lang: 'fil', href: mapPaths.fil },
+] as const;
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+---
+
+<BaseLayout {title} {description} {language} {alternates} {breadcrumb} {faqJsonLd}>
+  <article class="map-guide mx-auto max-w-4xl px-4 pb-14 pt-6 sm:px-6">
+    <h1 class="font-serif text-3xl font-bold text-forest-800 sm:text-4xl">{title}</h1>
+    <p class="mt-3">
+      {fil
+        ? <a class="language-link" href={mapPaths.en} lang="en" hreflang="en">Read this guide in English</a>
+        : <a class="language-link" href={mapPaths.fil} lang="fil" hreflang="fil">Basahin sa Filipino</a>}
+    </p>
+    <p class="mt-4">{fil
+      ? "Pumili ng isang bahagi ng Tagaytay na paglalaanan ng malaking bahagi ng araw. Pumunta sa silangan para sa sining at tanawin mula sa tuktok, manatili sa Picnic Grove para maglakad, tumawid ng bayan para sa mga tanawin ng lawa o sa rides, o pumunta sa kanluran para sa pamilihan at mga bukid ng Cavite. Makikita sa mapa kung paano magkakaugnay ang mga hintuan para mabawasan ang oras sa biyahe."
+      : "Choose one side of the Tagaytay ridge for most of your day. Head east for art and the summit, stay at Picnic Grove for a walk, cross the ridge for lake views or rides, or go west for the market and the farms of Cavite. The map shows how the stops fit together so you can spend less of the day crossing town."}</p>
+
+    <div class="map-and-legend mt-6">
+      <RidgeRouteMap {language} />
+      <nav aria-label={fil ? "Mga simbolo at ruta sa mapa" : "Map legend and routes"}>
+        <ul class="grid gap-2">
+          {routes.map(({ id, title, time }) => (
+            <li class={id}>
+              <a class="legend-link" href={`#${id}`}>
+                <span class="route-swatch" aria-hidden="true"></span>
+                <span><strong>{title}</strong><br /><span>{time}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <section aria-labelledby="route-heading" class="mt-10">
+      <h2 id="route-heading" class="font-serif text-2xl font-bold text-forest-800">{fil ? "Pumili ng ruta sa Tagaytay" : "Choose a Tagaytay route"}</h2>
+      <p class="mt-2">{fil
+        ? <>Kasama sa kabuuang oras ang mga hintuan at biyahe sa pagitan ng mga ito. Maglaan pa ng oras para sa trapiko, pagparada at pagkain. Tantiyang oras sa kalsada ang nakalagay sa bawat sakay. Kung manggagaling sa labas ng Tagaytay, idagdag ang oras ng <a href="/manila-to-picnic-grove-commute/" hreflang="en">biyahe ng Manila–Tagaytay (Ingles)</a> papunta at pauwi.</>
+        : <>The totals include stops and local transfers. Allow extra time for traffic, parking and meals. Driving estimates are for the roads between stops. For a trip starting outside Tagaytay, add your <a href="/manila-to-picnic-grove-commute/">Manila–Tagaytay travel time</a> in both directions.</>}</p>
+      {routes.map((route) => (
+        <section id={route.id} class:list={['route-card mt-6 rounded-2xl border border-forest-100 bg-white p-4 sm:p-6', route.id]} aria-labelledby={`${route.id}-heading`}>
+          <h3 id={`${route.id}-heading`} class="font-serif text-xl font-bold text-forest-800">{route.title}</h3>
+          <p class="mt-2 font-semibold">{route.area} · {route.time}</p>
+          <p class="mt-2">{route.intro}</p>
+          <ol class="mt-4 grid list-decimal gap-4 pl-5">
+            {route.stops.map((stop) => (
+              <li>
+                <h4 class="font-semibold"><a href={stop.href} hreflang={fil && stop.href.startsWith('/') ? "en" : undefined}>{stop.name}{fil && stop.href.startsWith('/') && ' (Ingles)'}</a></h4>
+                <p class="mt-1">{stop.time}. {stop.transfer} {stop.access}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-4">{route.plan}</p>
+          <p class="mt-2"><a href={route.official.href}>{route.official.label}</a></p>
+        </section>
+      ))}
+    </section>
+
+    <section class="mt-10" aria-labelledby="travel-tips">
+      <h2 id="travel-tips" class="font-serif text-2xl font-bold text-forest-800">{fil ? "Bago bumiyahe" : "Before you go"}</h2>
+      <ul class="mt-3 grid list-disc gap-3 pl-5">
+        {fil ? <>
+          <li>Kung maaari, pumunta nang maaga sa karaniwang araw ng trabaho. Karaniwang mas tuyo mula Disyembre hanggang Mayo, kaya puwedeng magsimulang pumili ng petsa sa mga buwang iyon. Suriin ang <a href="https://www.pagasa.dost.gov.ph/weather/weather-outlook-selected-philippine-cities">pagtataya ng PAGASA sa mga lungsod</a> para sa ulap o ulan. Gawing reserbang puntahan ang Museo Orlina o Puzzle Mansion kapag nakumpirmang bukas.</li>
+          <li>Bago bumiyahe, alamin kung may takdang oras ang mga tiket at kung paano mag-ayos ng pagbisita ng grupo. Magpareserba ng pagkain kung Sonya’s Garden ang huling hintuan, at itanong kung ano ang kasama sa reserbasyon.</li>
+          <li>I-save sa telepono ang mapa, lugar ng sundo pauwi at mga reserbasyon para mabuksan kahit walang internet. Magdala ng maliliit na perang papel na piso para sa lokal na sakay at pamilihan, at tingnan kung anong bayad ang tinatanggap bago gumastos nang malaki. Maaaring tingnan ng mga bisita mula sa ibang bansa ang <a href="https://immigration.gov.ph/">mga kailangan sa pagpasok sa Pilipinas</a> ayon sa kanilang pasaporte. Magtabi ng kopya ng mga dokumento sa biyahe at detalye ng seguro.</li>
+          <li>Para sa emergency sa Pilipinas, tumawag sa <a href="https://ncr.dilg.gov.ph/dilg-leads-nationwide-campaign-for-unified-911-emergency-hotline/">911</a>. Sa kumbento, sundin ang mga tuntunin sa pananamit at pagkuha ng litrato. Tingnan ang mga abiso ng <a href="https://www.phivolcs.dost.gov.ph/">PHIVOLCS</a> bago magplano ng hiwalay na pagpunta sa Lawa ng Taal o sa paligid ng bulkan.</li>
+        </> : <>
+        <li>Visit the ridge early on a weekday if you can. The generally drier December–May period is a useful starting point for choosing dates. Look at <a href="https://www.pagasa.dost.gov.ph/weather/weather-outlook-selected-philippine-cities">PAGASA’s city outlook</a> for fog or rain and keep Museo Orlina or Puzzle Mansion as your indoor fallback after confirming openings.</li>
+        <li>Check timed tickets or group visits with venues before travel. Reserve a meal in advance if you’re finishing at Sonya’s Garden and ask the operator what your booking covers.</li>
+        <li>Save the map, return pickup point and any reservations offline. Carry small Philippine peso notes for local rides and markets, and check accepted payment methods before larger purchases. International visitors can check <a href="https://immigration.gov.ph/">Philippine entry requirements</a> for their passport and keep copies of their travel documents and insurance details.</li>
+        <li>For emergency help in the Philippines, call <a href="https://ncr.dilg.gov.ph/dilg-leads-nationwide-campaign-for-unified-911-emergency-hotline/">911</a>. At the convent, follow posted dress and photography rules. Check <a href="https://www.phivolcs.dost.gov.ph/">PHIVOLCS</a> before planning anything separately at Taal Lake or around the volcano.</li>
+        </>}
+      </ul>
+    </section>
+
+    <section class="mt-10" aria-labelledby="map-faq">
+      <h2 id="map-faq" class="font-serif text-2xl font-bold text-forest-800">{fil ? "Mga madalas itanong tungkol sa mga ruta" : "Tagaytay routes FAQ"}</h2>
+      {faq.map(({ question, answer }) => (
+        <details class="mt-3 rounded-xl border border-forest-100 bg-white px-4">
+          <summary class="flex min-h-12 cursor-pointer items-center gap-2 py-2 font-semibold text-forest-800">{question}</summary>
+          <p class="pb-4">{answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .map-guide a {
+    color: #234e35;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .map-guide :is(a, summary):focus-visible {
+    outline: 2px solid #165d8a;
+    outline-offset: 3px;
+  }
+  .language-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+  }
+  .map-and-legend {
+    display: grid;
+    align-items: start;
+    gap: 1rem;
+  }
+  @media (min-width: 42rem) {
+    .map-and-legend { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  }
+  .legend-link {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #d6e3d2;
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+  .route-swatch {
+    flex: 0 0 2rem;
+    border-top: 3px dashed var(--route-color);
+  }
+  .route-card {
+    border-inline-start: 4px solid var(--route-color);
+    scroll-margin-top: 1rem;
+  }
+  .heritage { --route-color: #803450; }
+  .nature { --route-color: #27643b; }
+  .lake { --route-color: #165d8a; }
+  .family { --route-color: #985015; }
+  .countryside { --route-color: #62399b; }
+  summary::before {
+    content: '+';
+    font-size: 1.25rem;
+  }
+  details[open] summary::before { content: '−'; }
+</style>

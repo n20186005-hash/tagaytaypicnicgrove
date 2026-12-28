@@ -299,6 +299,7 @@ export interface UITranslations {
   hub: {
     title: string;
     travelMap: string;
+    travelMapHref: string;
     intro: string;
     plan: string;
     eat: string;

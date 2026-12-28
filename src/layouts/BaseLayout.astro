@@ -11,6 +11,8 @@ export interface Crumb {
 
 export interface Props {
   title?: string;
+  language?: 'en' | 'fil';
+  alternates?: ReadonlyArray<{ lang: 'en' | 'fil'; href: string }>;
   description?: string;
   ogImage?: string;
   faqJsonLd?: { '@type': string; mainEntity: any[] };
@@ -24,6 +26,8 @@ export interface Props {
 
 const {
   title = siteConfig.title,
+  language = 'en',
+  alternates = [],
   description = siteConfig.description,
   ogImage = '/gallery/tagaytay-picnic-grove-14.jpg',
   faqJsonLd,
@@ -32,6 +36,7 @@ const {
   showExploreMore = false,
 } = Astro.props;
 
+const isFil = language === 'fil';
 const pathname = Astro.url.pathname;
 const canonicalAbsolute = siteConfig.url ? new URL(pathname, siteConfig.url).toString() : pathname;
 const ogUrl = canonicalAbsolute;
@@ -43,7 +48,7 @@ const pageId = siteConfig.url ? `${canonicalAbsolute}#webpage` : `${pathname}#we
 const attractionId = siteConfig.url ? `${siteConfig.url}/#attraction` : '/#attraction';
 const breadcrumbId = siteConfig.url ? `${canonicalAbsolute}#breadcrumb` : `${pathname}#breadcrumb`;
 
-const ogImageAlt = `${entity.fullName} — main view in ${entity.cityName}, ${entity.countryName}`;
+const ogImageAlt = isFil ? 'Pangunahing tanawin ng Tagaytay Picnic Grove sa Tagaytay, Pilipinas' : `${entity.fullName} — main view in ${entity.cityName}, ${entity.countryName}`;
 
 const attractionImages = [
   ogImage,
@@ -129,7 +134,7 @@ const webpageJsonLd = {
     contentUrl: ogImageAbsolute,
     caption: ogImageAlt,
   },
-  inLanguage: 'en-PH',
+  inLanguage: isFil ? 'fil-PH' : 'en-PH',
 };
 
 const breadcrumbItems =
@@ -174,7 +179,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': jsonLdGraph };
 ---
 
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang={language} data-lang={language}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -190,6 +195,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': jsonLdGraph };
     <meta name="description" data-i18n-attr="content|site.description" content={description} />
 
     {siteConfig.url && <link rel="canonical" href={canonicalAbsolute} />}
+    {alternates.map(({ lang, href }) => <link rel="alternate" hreflang={lang} href={toAbsolute(href)} />)}
 
     <!-- PWA -->
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -204,7 +210,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': jsonLdGraph };
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_PH" data-i18n-attr="content|og.locale" />
+    <meta property="og:locale" content={isFil ? "fil_PH" : "en_PH"} data-i18n-attr="content|og.locale" />
     <meta property="og:site_name" content={siteConfig.name} data-i18n-attr="content|site.name" />
     <meta property="og:title" data-i18n-attr="content|site.title" content={title} />
     <meta property="og:description" data-i18n-attr="content|site.description" content={description} />
@@ -222,10 +228,10 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': jsonLdGraph };
 
   </head>
   <body>
-    <a href="#main" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link">{isFil ? "Dumiretso sa nilalaman" : "Skip to content"}</a>
     <main id="main">
       {breadcrumb && breadcrumb.length && (
-        <nav aria-label="Breadcrumb" class="mx-auto max-w-3xl px-4 pt-6 text-sm text-muted">
+        <nav aria-label={isFil ? "Kinalalagyan sa site" : "Breadcrumb"} class="mx-auto max-w-3xl px-4 pt-6 text-sm text-muted">
           <ol class="flex flex-wrap items-center gap-2">
             {breadcrumb.map((c, i) => (
               <li class="flex items-center gap-2">
@@ -243,7 +249,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': jsonLdGraph };
       <slot />
       {showExploreMore && <ExploreMore current={currentSlug} />}
     </main>
-    <PrivacyChoices ga4Id={siteConfig.ga4Id} />
+    <PrivacyChoices ga4Id={siteConfig.ga4Id} language={language} />
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {

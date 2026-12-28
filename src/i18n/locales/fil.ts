@@ -1,3 +1,4 @@
+import { mapPaths } from '../../data/travel-map';
 import type { FullTranslations } from '../schema';
 
 export const fil: FullTranslations = {
@@ -331,7 +332,8 @@ export const fil: FullTranslations = {
     },
     hub: {
       title: 'Higit Pang Gabay sa Paligid ng Picnic Grove',
-      travelMap: 'Tingnan ang mapa ng Tagaytay (Ingles)',
+      travelMap: 'Tingnan ang mapa ng Tagaytay',
+      travelMapHref: mapPaths.fil,
       intro: 'Mga nakatuon at praktikal na gabay sa pagpaplano, pagkain, malapit na spots, pagpunta, at mga itinerary — lahat nakapalibot sa Picnic Grove.',
       plan: 'Planuhin ang Biyahe',
       eat: 'Pagkain at Inumin Malapit sa Picnic Grove',

@@ -6,7 +6,10 @@ const tickets = 'https://smtickets.com/events/search/SKY%20RANCH';
 const farm = 'https://zoomanity.com.ph/parks/paradizoo';
 const garden = 'https://sonyasgarden.com/contact-us/';
 
-export const mapPath = '/tagaytay-travel-map/';
+export const mapPaths = {
+  en: '/tagaytay-travel-map/',
+  fil: '/fil/tagaytay-travel-map/',
+} as const;
 export const mapTitle = 'Tagaytay Travel Map: 5 Routes from Picnic Grove';
 export const mapDescription = 'Plan your Tagaytay trip with five mapped routes for Taal Lake views, art, nature, kids and farms. Pick a route and check the drive times.';
 
@@ -81,7 +84,7 @@ export const routes = [
     plan: 'Keep the same driver or confirm your pickup before leaving the main road. Allow another 25–45 min back to western Tagaytay from Alfonso and more if you need to cross town.',
     official: { href: garden, label: 'Sonya’s Garden restaurant reservations' },
   },
-];
+] as const;
 
 export const faq = [
   { question: 'What can I do with only two hours in Tagaytay?', answer: 'Pick the Picnic Grove nature walk. Visit the lawn and a signed viewpoint, then add the Eco-Trail if it is open and dry. Stay at the grove for the full visit.' },
